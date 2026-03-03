@@ -1,12 +1,15 @@
-#include <iostream>
-#include "counter.h"
-int main() {
-    counter a;           // +1 → count = 1
-    counter b;           // +1 → count = 2
-    counter c = a;       // копіювання → count = 2 (не рахуємо)
-    counter d = std::move(b); // переміщення → count = 2 (не рахуємо)
+#include "Counter.h"
 
-    std::cout << "All: " << counter::getCount() << "\n";
+int main() {
+    Counter a(5);      // создание
+    Counter b(10);     // создание
+    Counter c = a;     // копирование
+
+    a.show();
+    b.show();
+    c.show();
+
+    Counter::showStatistics();
 
     return 0;
 }

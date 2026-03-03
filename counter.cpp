@@ -1,19 +1,22 @@
-#include "counter.h"
-#include <iostream>
-using namespace std;
-int counter::objectCount = 0;
-counter::counter() {
-    objectCount++;
-    cout<<"The object is created #"<<objectCount<<endl;
+#include "Counter.h"
+
+int Counter::created_count = 0;
+int Counter::copied_count = 0;
+
+Counter::Counter(int v) {
+    value = v;
+    created_count++;
 }
 
-counter::counter(const counter&) {
-    objectCount++;
-    cout<<"The object is copied #"<<objectCount<<endl;
+Counter::Counter(const Counter& other) {
+    value = other.value;
+    copied_count++;
 }
-counter::counter(counter&&) noexcept {
-    cout<<"We don`t count moving"<<endl;
+void Counter::show() const {
+    cout << "Value: " << value << endl;
 }
-int counter::getCount() {
-    return objectCount;
+
+void Counter::showStatistics() {
+    cout << "Created objects: " << created_count << endl;
+    cout << "Copied objects: " << copied_count << endl;
 }

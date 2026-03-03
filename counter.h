@@ -1,16 +1,23 @@
-#ifndef UNTITLED7_COUNTER_H
-#define UNTITLED7_COUNTER_H
+#ifndef COUNTER_H
+#define COUNTER_H
 
+#include <iostream>
+using namespace std;
 
-class counter {
-    private:
-    static int objectCount;
-    public:
-    counter();
-    counter(const counter &);
-    counter( counter&&) noexcept;
-    static int getCount();
+class Counter {
+private:
+    int value;
+
+    static int created_count;
+    static int copied_count;
+
+public:
+    Counter(int v = 0);
+    Counter(const Counter& other);
+
+    void show() const;
+
+    static void showStatistics();
 };
 
-
-#endif //UNTITLED7_COUNTER_H
+#endif
