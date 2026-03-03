@@ -10,14 +10,14 @@ private:
 
     static int created_count;
     static int copied_count;
+    static int object_count;
 
 public:
     Counter(int v = 0);
     Counter(const Counter& other);
-
+    ~Counter();
     void show() const;
 
-    static void showStatistics();
-};
+    static int getObjectCount();};
 
 #endif

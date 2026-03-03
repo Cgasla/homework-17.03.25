@@ -1,15 +1,20 @@
 #include "Counter.h"
 
 int main() {
-    Counter a(5);      // создание
-    Counter b(10);     // создание
-    Counter c = a;     // копирование
 
-    a.show();
-    b.show();
-    c.show();
+    cout << "Objects: " << Counter::getObjectCount() << endl;
 
-    Counter::showStatistics();
+    Counter a(5);
+    Counter b(10);
+
+    cout << "Objects: " << Counter::getObjectCount() << endl;
+
+    {
+        Counter c = a;
+        cout << "Objects: " << Counter::getObjectCount() << endl;
+    }
+
+    cout << "Objects: " << Counter::getObjectCount() << endl;
 
     return 0;
 }
