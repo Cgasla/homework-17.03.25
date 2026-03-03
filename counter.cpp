@@ -8,7 +8,8 @@ counter::counter() {
 }
 
 counter::counter(const counter&) {
-    cout<<"We don`t count copying"<<endl;
+    objectCount++;
+    cout<<"The object is copied #"<<objectCount<<endl;
 }
 counter::counter(counter&&) noexcept {
     cout<<"We don`t count moving"<<endl;
