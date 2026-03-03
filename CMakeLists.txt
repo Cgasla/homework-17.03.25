@@ -4,5 +4,6 @@ project(untitled7)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(untitled7 main.cpp
-        counter.cpp
-        counter.h)
+        tickets.cpp
+        tickets.h
+)

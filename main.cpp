@@ -1,20 +1,22 @@
-#include "Counter.h"
+#include <iostream>
+#include "tickets.h"
+using namespace std;
 
 int main() {
+    cout << "Вільних місць: " << tickets::getAvailableSeats() << endl; // 60
 
-    cout << "Objects: " << Counter::getObjectCount() << endl;
+    try {
+        tickets* t1 = tickets::create("Іваненко Олег");
+        tickets* t2 = tickets::create("Петренко Марія");
 
-    Counter a(5);
-    Counter b(10);
+        cout << "Пасажир: " << t1->getName() << endl;
+        cout << "Продано: " << tickets::getSoldCount() << endl;
 
-    cout << "Objects: " << Counter::getObjectCount() << endl;
-
-    {
-        Counter c = a;
-        cout << "Objects: " << Counter::getObjectCount() << endl;
+        delete t1;
+        delete t2;
+    } catch (const runtime_error& e) {
+        cout << "Помилка: " << e.what() << endl;
     }
-
-    cout << "Objects: " << Counter::getObjectCount() << endl;
 
     return 0;
 }
