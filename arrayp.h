@@ -20,6 +20,7 @@ class arrayp {
     void set(string value);
     string get(int index) const;
     void print() const;
+    bool contains(string value) const;
 };
 
 

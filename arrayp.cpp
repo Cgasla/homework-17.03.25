@@ -11,9 +11,17 @@ arrayp::arrayp(int size) {
 arrayp::~arrayp() {
     delete[] data;
 }
+bool arrayp::contains(string value) const {
+    for (int i = 0; i < index; i++) {
+        if (data[i] == value) return true;
+    }
+    return false;
+}
 void arrayp::set(string value) {
-    data[index]=value;
-    index++;
+    if (!contains(value)) {
+        data[index]=value;
+        index++;
+    }
 }
 string arrayp::get(int index) const {
     return data[index];
