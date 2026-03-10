@@ -1,22 +1,36 @@
 #include <iostream>
-#include "tickets.h"
+#include "arrayp.h"
 using namespace std;
+void function() {
+    int persons;
+    cout<<"enter number of persons"<<endl;
+    cin>>persons;
+    if (persons < 60) {
+        arrayp first(persons);
+        while (persons>0) {
+            string answear = "";
+            cout<<"Will you buy a ticket?(y/n)"<<endl;
+            cin>>answear;
+            if (answear == "y") {
+                string name ="";
+                cout<<"enter your name"<<endl;
+                cin>>name;
+                first.set(name);
+            }
+            else {
+                cout<<"Ok, bye"<<endl;
+            }
+            persons--;
+        }
+        first.print();
+    }
+    else {
+        cout<<"Too much people"<<endl;
+    }
+}
+
 
 int main() {
-    cout << "Вільних місць: " << tickets::getAvailableSeats() << endl; // 60
-
-    try {
-        tickets* t1 = tickets::create("Іваненко Олег");
-        tickets* t2 = tickets::create("Петренко Марія");
-
-        cout << "Пасажир: " << t1->getName() << endl;
-        cout << "Продано: " << tickets::getSoldCount() << endl;
-
-        delete t1;
-        delete t2;
-    } catch (const runtime_error& e) {
-        cout << "Помилка: " << e.what() << endl;
-    }
-
+    function();
     return 0;
 }
